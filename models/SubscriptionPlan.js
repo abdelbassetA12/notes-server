@@ -119,6 +119,12 @@ const subscriptionPlanSchema = new mongoose.Schema(
           required: true,
           trim: true
         },
+        label: {
+      type: String,
+      trim: true,
+      maxlength: 100,
+      default: ""
+    },
 
         enabled: {
           type: Boolean,
@@ -126,6 +132,12 @@ const subscriptionPlanSchema = new mongoose.Schema(
         }
       }
     ],
+
+    
+featured: {
+  type: Boolean,
+  default: false
+},
 
     // =========================================================
     // حدود الاستخدام

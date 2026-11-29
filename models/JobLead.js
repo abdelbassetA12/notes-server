@@ -38,13 +38,13 @@ const jobLeadSchema = new mongoose.Schema({
 
   country: {
     type: String,
-    required: true,
+    required: false,
     trim: true
   },
 
   city: {
     type: String,
-    required: true,
+    required: false,
     trim: true
   },
 
@@ -55,7 +55,7 @@ const jobLeadSchema = new mongoose.Schema({
 
   email: {
     type: String,
-    required: true,
+    required: false,
     trim: true,
     lowercase: true
   },
@@ -64,6 +64,14 @@ const jobLeadSchema = new mongoose.Schema({
     type: String,
     trim: true
   },
+
+  instagram: { type: String, trim: true },
+  facebook: { type: String, trim: true },
+  tiktok: { type: String, trim: true },
+  whatsapp: { type: String, trim: true },
+  outreachStatus: { type: String, enum: ["new", "ready", "contacted", "follow_up", "interested", "client", "not_interested", "archived"], default: "new" },
+  outreachSource: { type: String, trim: true },
+  outreachHistory: [{ templateName: String, channel: String, message: String, contactedAt: { type: Date, default: Date.now }, notes: String }],
 
   // =====================================
   // CONTACT PERSON

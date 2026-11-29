@@ -8,6 +8,15 @@ const mongoose = require("mongoose");
 const cookieParser = require("cookie-parser");
 const helmet = require("helmet");
 const rateLimit = require("express-rate-limit");
+const authAdminRoutes = require("./routes/admin/auth");
+
+const adminSubscriptionPlansRoutes = require("./routes/admin/subscriptionPlans");
+const adminDashboardRoutes =
+  require("./routes/admin/dashboard");
+
+ 
+
+
 
 const subscriptionRoutes =
   require("./routes/subscriptions");
@@ -33,13 +42,35 @@ app.use(helmet());
  * CORS
  * |--------------------------------------------------------------------------
  */
+ 
+const allowedOrigins = [
+  process.env.CLIENT_URL,
+  process.env.ADMIN_CLIENT_URL
+];
 
 app.use(
   cors({
-    origin: process.env.CLIENT_URL,
+    origin: function (origin, callback) {
+      if (!origin || allowedOrigins.includes(origin)) {
+        callback(null, true);
+      } else {
+        callback(new Error("Not allowed by CORS"));
+      }
+    },
     credentials: true
   })
 );
+ 
+
+ /*
+app.use(
+  cors({
+    origin: process.env.ADMIN_CLIENT_URL,
+    credentials: true
+  })
+);
+*/
+ 
 
 /**
  * |--------------------------------------------------------------------------
@@ -103,13 +134,26 @@ app.use(
  */
 
 app.use(
+  "/api/authadmin",
+  authAdminRoutes
+);
+app.use(
+  "/api/admin/subscription-plans",
+  adminSubscriptionPlansRoutes
+);
+ 
+
+app.use(
   "/api/auth/login",
   rateLimit({
     windowMs: 15 * 60 * 1000,
     max: 10
   })
 );
-
+app.use(
+  "/api/admin/dashboard",
+  adminDashboardRoutes
+);
 app.use(
   "/api/auth",
   require("./routes/auth")
@@ -183,6 +227,8 @@ app.use(
   "/api/email-templates",
   require("./routes/emailTemplates")
 );
+
+app.use("/api/outreach", require("./routes/outreach"));
 
 /**
  * |--------------------------------------------------------------------------
