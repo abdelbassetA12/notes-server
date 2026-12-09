@@ -5,6 +5,8 @@ const schema = new mongoose.Schema({
   channel: { type: String, enum: ["instagram", "whatsapp", "email", "facebook", "tiktok", "other"], default: "instagram" },
   subject: { type: String, trim: true, default: "" },
   body: { type: String, required: true },
+  // Optional for backward compatibility with templates created before language selection.
+  language: { type: String, trim: true, default: "en" },
   favorite: { type: Boolean, default: false }
 }, { timestamps: true });
 schema.index({ user: 1, updatedAt: -1 });
