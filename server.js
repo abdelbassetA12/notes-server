@@ -133,6 +133,23 @@ app.use(
  * |--------------------------------------------------------------------------
  */
 
+app.get("/health", (req, res) => {
+  res.status(200).json({
+    status: "ok",
+    
+  });
+});
+
+app.use(
+  "/api/authadmin",
+  authAdminRoutes
+);
+app.use(
+  "/api/admin/subscription-plans",
+  adminSubscriptionPlansRoutes
+);
+ 
+
 app.use(
   "/api/authadmin",
   authAdminRoutes
